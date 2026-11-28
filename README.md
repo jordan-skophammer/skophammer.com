@@ -63,28 +63,15 @@ the list alphabetized as you edit it.
 
 **Photos**
 The hero background (`images/hero-bg.jpg`) lives in the `images/` folder.
-The About section now has a one-photo-at-a-time slideshow instead of a
-single static photo — it's the `#aboutSlideshow` div in the About section
-of `index.html`, built from `images/about-studio.jpg` plus five more in
-`images/gallery/` (pedalboard, control room, amp + mics, drummer, fader
-close-up). It auto-advances every 4.5s, crossfading between photos, with
-dots at the bottom to jump to a specific one. The logic lives in the
-"About section slideshow" block near the bottom of the `<script>` tag.
+The About section shows a single static photo,
+`images/gallery/gallery-drummer.jpg` (the `.about-photo` image in the About
+section of `index.html`). To swap it, drop a new file in `images/gallery/`
+and update that `<img>` tag's `src` and `alt`.
 
-To swap or add a photo: drop the new file in `images/gallery/`, add an
-`<img>` tag inside `#aboutSlideshow` with a real `alt` description, and add
-a matching `<button>` in `.slide-dots` (update the `data-index` values and
-`aria-label` numbering if you're inserting rather than appending). Hover
-over the slideshow in a browser to pause it — that's intentional, not a
-bug. If the visitor's OS has "reduce motion" turned on, it won't
-auto-advance at all — the dots still work.
-
-Every gallery photo, including the hero background, was normalized to
-1600px on its longest edge so nothing looks out of place next to the
-others. Two of the source photos (the drummer shot and the fader close-up)
-started out very small — 829×553 and 500×500 — so those two were run
-through an AI super-resolution model (FSRCNN) before resizing down, which
-sharpens them well beyond a simple stretch but can't invent detail that
+The drummer photo and the hero background were normalized to 1600px on
+their longest edge. The drummer shot started out very small (829×553), so
+it was run through an AI super-resolution model (FSRCNN) before resizing, which
+sharpens it well beyond a simple stretch but can't invent detail that
 wasn't in the original. A higher-resolution source photo will always beat
 an upscaled one if you have the option to reshoot.
 
