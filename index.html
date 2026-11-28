@@ -657,12 +657,14 @@
       const c = els.canvas, dpr = window.devicePixelRatio || 1;
       const w = c.clientWidth, h = c.clientHeight;
       if (!w || !h) return;
-      if (c.width !== w * dpr || c.height !== h * dpr) { c.width = w * dpr; c.height = h * dpr; }
+      const cw = Math.round(w * dpr), ch = Math.round(h * dpr);
+      if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
       const ctx = c.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       const bar = 3, gap = 2, n = Math.max(1, Math.floor(w / (bar + gap)));
       const src = peaks.length ? peaks : fakePeaks(1);
+      shownBars = Math.floor(progress * n);
       const played = progress * n, hov = hover >= 0 ? hover * n : -1;
       const grad = ctx.createLinearGradient(0, 0, 0, h);
       grad.addColorStop(0, '#ffc069'); grad.addColorStop(1, '#b45309');
@@ -725,30 +727,25 @@
       markActive();
       loadWave(s);
     }
+    // SoundCloud reports the position ~60 times a second, so only touch the page
+    // when something visible changes: the displayed second or a waveform bar.
+    let shownTime = '', shownBars = -1;
     function setProgress(p) {
       progress = Math.min(1, Math.max(0, p));
-      els.cur.textContent = fmt(progress * duration);
-      els.wave.setAttribute('aria-valuenow', Math.round(progress * 100));
-      els.wave.setAttribute('aria-valuetext', fmt(progress * duration) + ' of ' + fmt(duration));
-      draw();
+      const t = fmt(progress * duration);
+      if (t !== shownTime) {
+        shownTime = t;
+        els.cur.textContent = t;
+        els.wave.setAttribute('aria-valuenow', Math.round(progress * 100));
+        els.wave.setAttribute('aria-valuetext', t + ' of ' + fmt(duration));
+      }
+      if (Math.floor(progress * barCount()) !== shownBars) draw();
     }
+    function barCount() { return Math.max(1, Math.floor(els.canvas.clientWidth / 5)); }
     function setPlaying(p) {
       playing = p;
       root.classList.toggle('is-playing', p);
       els.play.setAttribute('aria-label', p ? 'Pause' : 'Play');
-      if (p) { anchor(progress * duration); tick(); }
-      else cancelAnimationFrame(raf);
-    }
-
-    // SoundCloud only reports the position every so often, so between reports
-    // the clock and waveform keep moving on their own, re-syncing on each report.
-    let anchorMs = 0, anchorAt = 0, raf = 0;
-    function anchor(ms) { anchorMs = ms; anchorAt = performance.now(); }
-    function tick() {
-      cancelAnimationFrame(raf);
-      if (!playing) return;
-      if (!dragging && duration) setProgress((anchorMs + performance.now() - anchorAt) / duration);
-      raf = requestAnimationFrame(tick);
     }
 
     // ----- actions -----
@@ -761,13 +758,13 @@
     function selectTrack(i) {
       if (!widget) return;
       if (i === index) { widget.toggle(); if (!playing) expectPlay(); return; }
-      index = i; progress = 0; renderNow(); setProgress(0); anchor(0);
+      index = i; progress = 0; renderNow(); setProgress(0);
       widget.skip(i); expectPlay();
     }
     els.play.addEventListener('click', () => { if (!widget) return; if (!playing) expectPlay(); widget.toggle(); });
     els.prev.addEventListener('click', () => {
       if (!widget) return;
-      if (progress * duration > 3000 || index === 0) { widget.seekTo(0); setProgress(0); anchor(0); }
+      if (progress * duration > 3000 || index === 0) { widget.seekTo(0); setProgress(0); }
       else selectTrack(index - 1);
     });
     els.next.addEventListener('click', () => { if (widget && index < sounds.length - 1) selectTrack(index + 1); });
@@ -779,7 +776,6 @@
     function seek(rel) {
       if (!widget || !duration) return;
       setProgress(rel);
-      anchor(rel * duration);
       widget.seekTo(rel * duration);
       if (!playing) { widget.play(); expectPlay(); }
     }
@@ -816,7 +812,7 @@
       widget.bind(E.PLAY, () => {
         setPlaying(true); clearTimeout(playTimer);
         widget.getCurrentSoundIndex(i => {
-          if (typeof i === 'number' && i !== index) { index = i; progress = 0; anchor(0); }
+          if (typeof i === 'number' && i !== index) { index = i; progress = 0; }
           widget.getCurrentSound(s => { if (s) sounds[index] = Object.assign({}, sounds[index], s); renderNow(); });
         });
       });
@@ -831,7 +827,6 @@
         const ms = typeof d.currentPosition === 'number' ? d.currentPosition
           : (typeof d.relativePosition === 'number' ? d.relativePosition * duration : null);
         if (ms === null) return;
-        anchor(ms);
         if (duration) setProgress(ms / duration);
       });
       widget.bind(E.ERROR, () => { if (!ready) fallback(); });
