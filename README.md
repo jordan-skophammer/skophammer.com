@@ -46,13 +46,15 @@ back non-empty — no setup needed on your end, it just works. It won't stop
 every bot, but it filters out most basic spam submissions for free.
 
 **Audio samples**
-The Portfolio section embeds your "Sound Refinery Productions Spotlight"
-SoundCloud playlist (search for `sc-embed` in `index.html`) via SoundCloud's
-standard `w.soundcloud.com/player` iframe. To swap in a different playlist
-later — get the new one's embed code from SoundCloud (share → embed), then
-replace the `src` URL on the `<iframe>` and update the two links in the
-`.sc-attribution` div right below it so the "now playing" credit line stays
-accurate.
+The Work section plays your "Sound Refinery Productions Spotlight"
+SoundCloud playlist through a custom player styled to match the site
+(search for `scPlayer` in `index.html`). The real SoundCloud widget sits
+hidden inside it (`#scFrame`) and the custom controls drive it through the
+SoundCloud Widget API; if that API can't load, the normal SoundCloud player
+is shown instead. To swap in a different playlist, get the new one's embed
+code from SoundCloud (share → embed), replace the `src` URL on the
+`#scFrame` iframe, and update the `href` on the "Listen on SoundCloud" link
+(`#scpLink`). Track titles, artwork and durations load automatically.
 
 **Artist / client list**
 Search for `artist-list` in `index.html` to find the roster section, the
@@ -83,7 +85,7 @@ Instagram/TikTok/SoundCloud links at your real profiles.
 The site doesn't advertise this publicly — it's left as a conversation to
 have directly with each artist once they reach out, rather than a blanket
 banner. If you ever want to promote it site-wide again, it's easy to re-add
-as a section between the hero and Services.
+as a section between the hero and About.
 
 ## 3. Local preview
 
