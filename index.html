@@ -253,10 +253,9 @@
     text-transform:uppercase; color:#ffc069; margin-bottom:6px;
   }
   .scp-title{
-    font-size:clamp(20px,2.6vw,28px); color:#fdfaf5; margin-bottom:4px;
+    font-size:clamp(20px,2.6vw,28px); color:#fdfaf5; margin-bottom:20px;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
-  .scp-artist{font-size:14px; color:rgba(253,250,245,0.6); margin-bottom:20px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .scp-controls{display:flex; align-items:center; gap:14px; margin-bottom:18px;}
   .scp-btn{
     display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
@@ -298,7 +297,6 @@
   .scp-row.active .scp-num{color:var(--accent);}
   .scp-row-title{font-weight:500; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .scp-row.active .scp-row-title{color:var(--accent-dark);}
-  .scp-row-artist{font-size:13px; color:var(--text-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .scp-row-dur{font-size:13px; color:var(--text-faint); font-variant-numeric:tabular-nums;}
   .scp-row-text{min-width:0;}
 
@@ -313,17 +311,8 @@
   @media (prefers-reduced-motion: reduce){.scp-eq i{animation:none; transform:scaleY(0.7);}}
 
   .scp-skel{height:12px; border-radius:6px; background:var(--surface-2);}
-  .sc-player[data-state="loading"] .scp-title,
-  .sc-player[data-state="loading"] .scp-artist{color:transparent; background:rgba(255,255,255,0.08); border-radius:6px; width:60%;}
-  .sc-player[data-state="loading"] .scp-artist{width:35%;}
+  .sc-player[data-state="loading"] .scp-title{color:transparent; background:rgba(255,255,255,0.08); border-radius:6px; width:60%;}
 
-  .sc-attribution{
-    padding:10px 28px; font-size:11px; color:var(--text-faint);
-    font-family:var(--font-body); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-    border-top:1px solid var(--border);
-  }
-  .sc-attribution a{color:var(--text-dim); text-decoration:none;}
-  .sc-attribution a:hover{color:var(--accent);}
 
   /* The real SoundCloud widget: kept on the page as the audio engine but hidden.
      If the API can't load, it's shown instead of the custom UI. */
@@ -336,7 +325,6 @@
     .scp-deck{grid-template-columns:1fr; gap:20px; padding:20px;}
     .scp-art{width:120px;}
     .scp-row{padding:11px 20px; gap:10px;}
-    .sc-attribution{padding:10px 20px;}
     .scp-link span{display:none;}
   }
 
@@ -503,7 +491,6 @@
           <div class="scp-main">
             <div class="scp-kicker" id="scpKicker">Loading playlist…</div>
             <h3 class="scp-title" id="scpTitle">Loading</h3>
-            <div class="scp-artist" id="scpArtist">Loading</div>
             <div class="scp-controls">
               <button class="scp-btn" id="scpPrev" aria-label="Previous track">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
@@ -527,12 +514,6 @@
           </div>
         </div>
         <ol class="scp-list" id="scpList" aria-label="Tracks"></ol>
-        <div class="sc-attribution">
-          <a href="https://soundcloud.com/skophammerengineering" title="Skōphammer" target="_blank" rel="noopener">Skōphammer</a>
-          ·
-          <a href="https://soundcloud.com/skophammerengineering/sets/sound-refinery-producitons/s-6JYSM" title="Sound Refinery Productions Spotlight" target="_blank" rel="noopener">Sound Refinery Productions Spotlight</a>
-          · Streamed via SoundCloud
-        </div>
         <iframe class="scp-frame" id="scFrame" scrolling="no" frameborder="no" allow="autoplay; encrypted-media"
           src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%3Aplaylists%3A52891761%3Fsecret_token%3Ds-6JYSM&amp;color=%23b45309&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=true"
           title="Sound Refinery Productions Spotlight playlist on SoundCloud"></iframe>
@@ -760,7 +741,7 @@
     if (!root || !frame) return;
     const $ = id => document.getElementById(id);
     const els = {
-      art: $('scpArt'), kicker: $('scpKicker'), title: $('scpTitle'), artist: $('scpArtist'),
+      art: $('scpArt'), kicker: $('scpKicker'), title: $('scpTitle'),
       play: $('scpPlay'), prev: $('scpPrev'), next: $('scpNext'), link: $('scpLink'),
       wave: $('scpWave'), canvas: $('scpCanvas'), cur: $('scpCur'), dur: $('scpDur'), list: $('scpList')
     };
@@ -846,10 +827,9 @@
         li.innerHTML =
           '<span class="scp-num"><span class="scp-n">' + String(i + 1).padStart(2, '0') + '</span>' +
           '<span class="scp-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>' +
-          '<span class="scp-row-text"><div class="scp-row-title"></div><div class="scp-row-artist"></div></span>' +
+          '<span class="scp-row-text"><div class="scp-row-title"></div></span>' +
           '<span class="scp-row-dur">' + fmt(s.duration) + '</span>';
         li.querySelector('.scp-row-title').textContent = s.title || 'Loading…';
-        li.querySelector('.scp-row-artist').textContent = (s.user && s.user.username) || '';
         li.setAttribute('aria-label', 'Play ' + (s.title || 'track ' + (i + 1)));
         const go = () => selectTrack(i);
         li.addEventListener('click', go);
@@ -866,7 +846,6 @@
       root.dataset.state = 'ready';
       els.kicker.textContent = 'Track ' + String(index + 1).padStart(2, '0') + ' / ' + String(sounds.length).padStart(2, '0');
       els.title.textContent = s.title || '';
-      els.artist.textContent = (s.user && s.user.username) || '';
       if (s.permalink_url) els.link.href = s.permalink_url;
       duration = s.duration || duration;
       els.dur.textContent = fmt(duration);
