@@ -85,7 +85,7 @@ Instagram/TikTok/SoundCloud links at your real profiles.
 The site doesn't advertise this publicly — it's left as a conversation to
 have directly with each artist once they reach out, rather than a blanket
 banner. If you ever want to promote it site-wide again, it's easy to re-add
-as a section between the hero and Services.
+as a section between the hero and About.
 
 ## 3. Local preview
 
