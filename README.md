@@ -105,15 +105,22 @@ that domain ever changes, update `CNAME` and the DNS records per
 
 ## 5. SEO setup
 
-The site includes the technical basics: meta description, canonical URL,
-Open Graph + Twitter card tags (with a share preview image), `ProfessionalService`
-structured data (JSON-LD in `index.html`, including `sameAs` links to Instagram
-and SoundCloud), plus `robots.txt` and `sitemap.xml` at the repo root — all
-pointed at `https://skophammer.com/`.
+The site includes the technical basics, all pointed at `https://skophammer.com/`:
+- Page title and meta description written around "remote mixing & mastering"
+- Open Graph + Twitter card tags with a dedicated 1200×630 share image
+  (`images/og-image.jpg`, cropped from the hero photo)
+- Structured data (JSON-LD in `index.html`): the business
+  (`ProfessionalService`, with its mixing and mastering services), Jordan as
+  its founder (`Person`), and the `WebSite`, with `sameAs` links to
+  Instagram and SoundCloud
+- The About, Work and Contact labels are real `<h2>` headings, styled as
+  small labels
+- `robots.txt` and `sitemap.xml` at the repo root; bump `<lastmod>` in the
+  sitemap when the page changes meaningfully
 
-If you ever swap the hero photo, update the `og:image` / `twitter:image`
-URLs (and the `image` field in the JSON-LD block) to match — search for
-`hero-bg.jpg` in `index.html` to find every spot it's referenced.
+If you ever swap the hero photo, regenerate `images/og-image.jpg` from it
+(1200×630) so link previews match. Search for `og-image.jpg` in
+`index.html` to find every spot it's referenced.
 
 **After launch:**
 - Submit the site in [Google Search Console](https://search.google.com/search-console)

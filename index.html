@@ -3,49 +3,88 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Skōphammer Audio Engineering | Remote Mixing &amp; Mastering</title>
-<meta name="description" content="Skōphammer Audio Engineering — analog mindset, remote workflow. Remote mixing and mastering for independent artists, no matter the budget.">
+<title>Remote Mixing &amp; Mastering | Skōphammer Audio Engineering</title>
+<meta name="description" content="Remote mixing and mastering by audio engineer Jordan Skophammer. Analog gear and modern in-the-box tools for independent artists, no matter the budget.">
+<meta name="author" content="Jordan Skophammer">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#b45309">
 
 <link rel="canonical" href="https://skophammer.com/">
 
-<!-- Open Graph -->
-<meta property="og:title" content="Skōphammer Audio Engineering">
-<meta property="og:description" content="Independent artist mixing and mastering — analog mindset, remote workflow.">
+<!-- Open Graph (link previews on Facebook, iMessage, LinkedIn, Slack, etc.) -->
+<meta property="og:title" content="Skōphammer Audio Engineering | Remote Mixing &amp; Mastering">
+<meta property="og:description" content="Remote mixing and mastering for independent artists, no matter the budget. Analog gear meets modern in-the-box tools.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://skophammer.com/">
 <meta property="og:site_name" content="Skōphammer Audio Engineering">
-<meta property="og:image" content="https://skophammer.com/images/hero-bg.jpg">
-<meta property="og:image:width" content="1600">
-<meta property="og:image:height" content="1060">
-<meta property="og:image:alt" content="Skōphammer Audio Engineering">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://skophammer.com/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Audio engineer in the studio beside a Marshall amp">
 
-<!-- Twitter Card -->
+<!-- Twitter / X card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Skōphammer Audio Engineering">
-<meta name="twitter:description" content="Independent artist mixing and mastering — analog mindset, remote workflow.">
-<meta name="twitter:image" content="https://skophammer.com/images/hero-bg.jpg">
+<meta name="twitter:title" content="Skōphammer Audio Engineering | Remote Mixing &amp; Mastering">
+<meta name="twitter:description" content="Remote mixing and mastering for independent artists, no matter the budget. Analog gear meets modern in-the-box tools.">
+<meta name="twitter:image" content="https://skophammer.com/images/og-image.jpg">
+<meta name="twitter:image:alt" content="Audio engineer in the studio beside a Marshall amp">
 
-<!-- Structured data: tells Google this is a service business, helps with rich results -->
+<!-- Structured data: tells Google who runs the business and what it offers -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Skōphammer Audio Engineering",
-  "description": "Independent artist mixing and mastering — analog mindset, remote workflow.",
-  "url": "https://skophammer.com/",
-  "areaServed": "Online / Remote",
-  "priceRange": "$",
-  "image": "https://skophammer.com/images/hero-bg.jpg",
-  "sameAs": [
-    "https://www.instagram.com/jskophammer/",
-    "https://soundcloud.com/skophammerengineering"
-  ],
-  "makesOffer": [
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Audio Mixing" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Audio Mastering" } }
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://skophammer.com/#business",
+      "name": "Skōphammer Audio Engineering",
+      "alternateName": "Skophammer Audio Engineering",
+      "description": "Remote mixing and mastering for independent artists, no matter the budget. Analog gear blended with modern in-the-box tools.",
+      "url": "https://skophammer.com/",
+      "image": "https://skophammer.com/images/og-image.jpg",
+      "logo": "https://skophammer.com/images/og-image.jpg",
+      "priceRange": "$",
+      "areaServed": { "@type": "Place", "name": "Worldwide (remote)" },
+      "founder": { "@id": "https://skophammer.com/#jordan" },
+      "knowsAbout": ["Audio mixing", "Audio mastering", "Music production", "Analog recording"],
+      "sameAs": [
+        "https://www.instagram.com/jskophammer/",
+        "https://soundcloud.com/skophammerengineering"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Audio engineering services",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Remote mixing", "serviceType": "Audio mixing", "description": "Full multitrack mixing for independent artists, handled remotely." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Remote mastering", "serviceType": "Audio mastering", "description": "Mastering tuned for streaming platforms, handled remotely." } }
+        ]
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://skophammer.com/#jordan",
+      "name": "Jordan Skophammer",
+      "jobTitle": "Audio Engineer",
+      "worksFor": { "@id": "https://skophammer.com/#business" },
+      "url": "https://skophammer.com/",
+      "sameAs": ["https://www.instagram.com/jskophammer/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://skophammer.com/#website",
+      "name": "Skōphammer Audio Engineering",
+      "url": "https://skophammer.com/",
+      "publisher": { "@id": "https://skophammer.com/#business" },
+      "inLanguage": "en-US"
+    }
   ]
 }
 </script>
+
+<!-- Start loading the hero photo right away; it's the first thing visitors see -->
+<link rel="preload" as="image" href="images/hero-bg.jpg" fetchpriority="high">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect x='1' y='1' width='42' height='42' rx='10' fill='%23fef3e2'/%3E%3Cpath d='M8 30 A 16 16 0 0 1 36 30' fill='none' stroke='%23e6ddd0' stroke-width='2.5'/%3E%3Cpath d='M8 30 A 16 16 0 0 1 18 15.5' fill='none' stroke='%23b45309' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='22' y1='30' x2='31' y2='17' stroke='%2392400e' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='30' r='2.2' fill='%2392400e'/%3E%3C/svg%3E">
 
@@ -100,12 +139,13 @@
     display:inline-flex; align-items:center; gap:8px;
     font-family:var(--font-head); font-size:13px; font-weight:600;
     letter-spacing:0.12em; text-transform:uppercase;
-    color:var(--accent); margin-bottom:14px;
+    color:var(--accent); margin-bottom:14px; line-height:1.6;
   }
 
   .section-head{max-width:640px; margin-bottom:56px;}
   .section-head h2{font-size:clamp(28px,4vw,40px); margin-bottom:16px;}
   .section-head p{color:var(--text-dim); font-size:17px;}
+  .section-head .eyebrow{font-size:13px; margin-bottom:14px;}
 
   /* ---------- NAV ---------- */
   header{
@@ -313,7 +353,7 @@
 
   /* About photo */
   .about-photo{
-    width:100%; aspect-ratio:4/3; object-fit:cover;
+    width:100%; height:auto; aspect-ratio:4/3; object-fit:cover;
     border-radius:var(--radius); box-shadow:var(--shadow-md); background:var(--surface-2);
   }
   @media (max-width:820px){.about-photo{margin-top:8px;}}
@@ -400,10 +440,10 @@
   <section id="about" style="background:var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
     <div class="wrap about-grid">
       <div class="about-text reveal">
-        <div class="eyebrow">About</div>
+        <h2 class="eyebrow">About</h2>
         <p>I'm Jordan Skophammer, an audio engineer offering remote mixing and mastering for independent artists, no matter the budget. After some time away from the industry, I'm back to help artists get their music to the finish line. My approach blends analog gear with modern in-the-box tools. Let's talk about how I can be part of your creative process.</p>
       </div>
-      <img class="about-photo reveal" src="images/gallery/gallery-drummer.jpg" alt="Drummer tracking behind the kit" loading="lazy">
+      <img class="about-photo reveal" src="images/gallery/gallery-drummer.jpg" alt="Drummer tracking a session behind the kit in the studio" width="1600" height="1067" loading="lazy" decoding="async">
     </div>
   </section>
 
@@ -411,7 +451,7 @@
   <section id="work">
     <div class="wrap">
       <div class="section-head reveal">
-        <div class="eyebrow">Work</div>
+        <h2 class="eyebrow">Work</h2>
       </div>
       <div class="sc-player reveal" id="scPlayer" data-state="loading">
         <div class="scp-deck">
@@ -491,7 +531,7 @@
   <section id="contact">
     <div class="wrap">
       <div class="section-head reveal">
-        <div class="eyebrow">Contact</div>
+        <h2 class="eyebrow">Contact</h2>
       </div>
       <div class="contact-grid">
         <div class="contact-info reveal">
